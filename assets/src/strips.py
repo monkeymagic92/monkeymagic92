@@ -37,7 +37,7 @@ def shelf(night):
         b.p(x+11,y+6,'#fff').p(x+11,y+10,'#fff').p(x+11,y+14,'#fff')
     it=[('JAVA',java),('SPRING',spring),('ORACLE',ora),('VUE',vue),('REACT',react),('JS',js),('TS',ts),('PYTHON',py)]
     for i,(n,f) in enumerate(it):
-        cx=20+i*28.6; b=B(); f(b,round(cx-7.5),6); out.append(b.svg(f'class="hop" style="animation-delay:{i*.18:.2f}s"'))
+        cx=(18,47,79,107,135,162,188,218)[i]; b=B(); f(b,round(cx-7.5),6); out.append(b.svg(f'class="hop" style="animation-delay:{i*.18:.2f}s"'))
         W=sum(len(SM[c][0])+1 for c in n)-1; out.append(B().t(round(cx-W/2),26,n,tx,SM).svg())
     return wrap(240,34,'.hop{animation:hop 4s steps(1) infinite}@keyframes hop{0%,20%,100%{transform:translate(0,0)}4%,14%{transform:translate(0,-2px)}8%{transform:translate(0,-4px)}}',''.join(out),'Java, Spring, Oracle, Vue, React, JavaScript, TypeScript, Python')
 def run(night):
