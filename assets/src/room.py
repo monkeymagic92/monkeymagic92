@@ -33,9 +33,9 @@ def room(night):
                 if rnd.random()<.45: s.p(i,j,P['lit'])
         x+=w
     # poster + clock + notes (right wall)
-    s.r(176,17,18,22,'#1b1b2f' if night else '#fffaf0'); s.r(177,18,16,20,'#ffcf4a' if not night else '#e0a93a')
-    s.s(179,21,["........bb..",".........yy.",".........yyy",".........yyy","........yyyo",".......yyyyo","......yyyyo.","b..yyyyyyo..","byyyyyyoo...",".ooooooo...."],{'y':'#fff06a','o':'#d99a1c','b':'#5b3b1e'})
-    s.r(180,34,10,1,'#8a5a14'); s.r(182,36,6,1,'#8a5a14')
+    s.r(180,17,18,22,'#1b1b2f' if night else '#fffaf0'); s.r(181,18,16,20,'#ffcf4a' if not night else '#e0a93a')
+    s.s(183,21,["........bb..",".........yy.",".........yyy",".........yyy","........yyyo",".......yyyyo","......yyyyo.","b..yyyyyyo..","byyyyyyoo...",".ooooooo...."],{'y':'#fff06a','o':'#d99a1c','b':'#5b3b1e'})
+    s.r(184,34,10,1,'#8a5a14'); s.r(186,36,6,1,'#8a5a14')
     for i,(x,y,c) in enumerate(((160,30,'#ff9fb2'),(166,28,'#8fe3c0'),(161,37,'#8cc8ff'),(168,35,'#ffe07a'))):
         s.r(x,y,5,5,c); s.r(x+1,y+1,3,1,'#00000033'); s.r(x+1,y+3,2,1,'#00000033')
     # bookshelf
@@ -95,7 +95,7 @@ def room(night):
         if night: out.append(f'<circle class="bl" style="animation-delay:-{(i%4)*.6:.1f}s" cx="{x+.5}" cy="{y+1}" r="4" fill="{cc}" opacity=".25"/>')
         out.append(B().r(x-1,y,3,2,cc).p(x,y+2,cc).svg(f'class="bl" style="animation-delay:-{(i%4)*.6:.1f}s"'))
     # neon name
-    nm='monkeymagic92'; b=B(); W=sum(len(BIG[ch][0])+1 for ch in nm)-1; nx=136-W//2-2
+    nm='MonkeyDeveloper'; b=B(); W=sum(len(BIG[ch][0])+1 for ch in nm)-1; nx=133-W//2
     if night:
         g=B(); g.t(nx,14,nm,P['neon'],BIG); out.append(g.svg('class="neon" filter="url(#gl)" opacity=".9"'))
     b.t(nx,14,nm,'#ffe3f4' if night else P['neon'],BIG); out.append(b.svg('class="neon"'))
@@ -151,14 +151,18 @@ def room(night):
     # music notes
     for i,(x,y) in enumerate(((113,33),(106,28))):
         out.append(B().r(x+2,y,1,5,P['txt']).r(x+3,y,2,1,P['txt']).r(x,y+4,3,2,P['txt']).svg(f'class="nt" style="animation-delay:-{i*2}s"'))
-    # cat on cushion
-    s=B(); s.e(52,83,17,3,'#e85d75').e(52,82,15,2,'#f27d91'); out.append(s.svg())
-    ct='#f0f0f5' if night else '#4a4558'; ct2='#c9c6dc' if night else '#383345'
-    c=B(); c.e(54,77,11,4,ct).e(43,77,5,4,ct); c.p(39,73,ct).p(40,72,ct).p(40,73,ct).p(46,72,ct).p(46,73,ct).p(47,73,ct)
-    c.r(40,77,2,1,'#e58aa0' if night else '#a79fbd').r(44,77,2,1,'#e58aa0' if night else '#a79fbd'); c.r(54,74,1,3,ct2).r(58,74,1,3,ct2).r(50,74,1,3,ct2); c.r(45,81,16,1,ct2)
+    # puppy on cushion
+    s=B(); s.e(53,83,20,3,'#e85d75').e(53,82,18,2,'#f27d91'); out.append(s.svg())
+    g1,g2,g3,g4=('#ecc88f','#f8e4bd','#cf9c5c','#b9854a') if night else ('#eec27f','#fbe6bb','#d29a52','#b47b3c')
+    out.append(B().r(66,77,3,3,g1).r(68,75,3,3,g1).r(70,73,3,3,g2).r(69,78,2,1,g3).p(72,72,g2).svg('class="wag"'))
+    c=B(); c.e(57,77,11,5,g1).e(56,74,8,1,g2).e(62,79,5,3,g1).r(58,82,9,1,g3).r(60,80,7,2,g2).r(66,80,1,2,g3)
+    for x,y in ((52,76),(56,77),(60,75),(55,80)): c.r(x,y,2,1,g3)
+    c.r(40,81,11,2,g2).r(40,82,1,1,g3).r(42,82,1,1,g3)
+    c.e(44,75,6,5,g1).e(43,71,4,1,g2).e(38,78,4,2,g2).r(34,76,2,2,'#2a1a14').r(36,80,4,1,g3)
+    c.p(40,74,'#4a2f1d').r(41,75,2,1,'#4a2f1d').p(43,74,'#4a2f1d').e(49,76,2,4,g3).r(48,79,3,2,g4).r(48,72,2,1,g3)
     out.append(c.svg('class="cat"'))
-    out.append(B().r(62,79,6,2,ct).r(67,76,2,4,ct).svg('class="tail"'))
-    for i,(x,y) in enumerate(((36,68),(32,62))):
+    out.append(B().r(25,82,9,2,'#b98cd9').r(25,82,9,1,'#d3aef0').p(27,83,'#9a6cbd').p(30,83,'#9a6cbd').svg())
+    for i,(x,y) in enumerate(((34,68),(30,62))):
         b=B(); b.t(x,y,'Z',P['txt'],SM); out.append(b.svg(f'class="zz" style="animation-delay:-{i*1.5}s"'))
     css='''g,circle,rect{transform-box:view-box}
 .tw{animation:tw 3.5s steps(3) infinite}@keyframes tw{50%{opacity:.1}}
@@ -174,9 +178,9 @@ def room(night):
 .st{animation:st 2.2s linear infinite}@keyframes st{0%{opacity:0;transform:translate(0,2px)}40%{opacity:.7}100%{opacity:0;transform:translate(1px,-4px)}}
 .nt{animation:nt 4s linear infinite}@keyframes nt{0%{opacity:0;transform:translate(0,3px)}30%{opacity:1}100%{opacity:0;transform:translate(2px,-7px)}}
 .cat{animation:ca 3s steps(1) infinite}@keyframes ca{50%{transform:translate(0,1px)}}
-.tail{animation:ta 2.4s steps(1) infinite}@keyframes ta{50%{transform:translate(1px,-1px)}}
+.wag{animation:wa 3.6s steps(1) infinite}@keyframes wa{0%,8%,16%,24%,100%{transform:translate(0,0)}4%,12%,20%{transform:translate(0,-2px)}}
 .zz{animation:nt 3s linear infinite}
 .gl2{animation:g2 5s ease-in-out infinite}@keyframes g2{50%{opacity:.6}}'''
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="1200" height="460" shape-rendering="crispEdges" role="img" aria-label="monkeymagic92"><defs><clipPath id="all"><rect width="240" height="92" rx="3"/></clipPath><clipPath id="win"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}"/></clipPath><clipPath id="scr"><rect x="90" y="43" width="24" height="14"/></clipPath><radialGradient id="lg"><stop offset="0" stop-color="#ffd166" stop-opacity=".38"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><radialGradient id="bg"><stop offset="0" stop-color="#66b3ff" stop-opacity=".3"/><stop offset="1" stop-color="#66b3ff" stop-opacity="0"/></radialGradient><filter id="gl" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><style>{css}</style><g clip-path="url(#all)">{''.join(out)}</g></svg>'''
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="1200" height="460" shape-rendering="crispEdges" role="img" aria-label="MonkeyDeveloper"><defs><clipPath id="all"><rect width="240" height="92" rx="3"/></clipPath><clipPath id="win"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}"/></clipPath><clipPath id="scr"><rect x="90" y="43" width="24" height="14"/></clipPath><radialGradient id="lg"><stop offset="0" stop-color="#ffd166" stop-opacity=".38"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><radialGradient id="bg"><stop offset="0" stop-color="#66b3ff" stop-opacity=".3"/><stop offset="1" stop-color="#66b3ff" stop-opacity="0"/></radialGradient><filter id="gl" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><style>{css}</style><g clip-path="url(#all)">{''.join(out)}</g></svg>'''
 if __name__=='__main__':
     for n,f in ((1,'room-night.svg'),(0,'room-day.svg')): open(f,'w',encoding='utf-8',newline='\n').write(room(n))

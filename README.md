@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/monkeymagic92/monkeymagic92/master/assets/room-night.svg">
-  <img alt="monkeymagic92" src="https://raw.githubusercontent.com/monkeymagic92/monkeymagic92/master/assets/room-day.svg" width="100%">
+  <img alt="MonkeyDeveloper" src="https://raw.githubusercontent.com/monkeymagic92/monkeymagic92/master/assets/room-day.svg" width="100%">
 </picture>
 
 <picture>
