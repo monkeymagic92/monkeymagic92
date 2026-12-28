@@ -1,0 +1,36 @@
+name: snake
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 매일 03:17 (KST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-night.svg?color_snake=#ffd166&color_dots=#221b44,#4a3a86,#7b57c7,#c26bd0,#ff7ac8
+            dist/snake-day.svg?color_snake=#8a5a3a&color_dots=#f3e7d6,#f7c9a9,#f29c8f,#e8739a,#d94b8c
+
+      - name: Publish to the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/out" && cp dist/*.svg "$RUNNER_TEMP/out/" && cd "$RUNNER_TEMP/out"
+          git init -q -b output && git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update snake"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+      - name: Keep the schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/snake.yml/enable"
